@@ -268,15 +268,14 @@ function rnd(){
     var wfc=s.w_ok?"fok":s.w_nr_complete>0?"fpr":"";
     var wns=s.w_ok?"color:#1e6b45;font-weight:700":s.w_nr_complete>0?"color:#8a6200":"color:#bbb";
     var wnote=s.w_ok?"obiectiv atins":s.w_nr_complete>0?"in progres":"nicio tema completa";
-    var wlabel=s.w_nr_complete+" complete";
-    if(s.w_nr_partial>0)wlabel+=", "+s.w_nr_partial+" partiale";
+    if(s.w_nr_partial>0)wnote+=" - "+s.w_nr_partial+(s.w_nr_partial===1?" tema partiala":" teme partiale");
     var pills="";
     for(var j=0;j<s.w_complete.length;j++){pills+="<span class='tp tpok'>T"+s.w_complete[j].nr+" "+s.w_complete[j].titlu+"</span>";}
     for(var j=0;j<s.w_partial.length;j++){pills+="<span class='tp tppr'>T"+s.w_partial[j].nr+" "+s.w_partial[j].titlu+" (partial)</span>";}
     var wcard="<div class='cw'>"
       +"<div class='ci-h'><span class='ci-n'>Workshop-uri</span>"
-      +"<span class='ci-v' style='color:"+pc(s.w_nr_complete,6)+"'>"+wlabel
-      +"<span style='font-size:10px;font-weight:600;color:#aaa'> /6 req</span></span></div>"
+      +"<span class='ci-v' style='color:"+pc(s.w_nr_complete,6)+"'>"+s.w_nr_complete
+      +"<span style='font-size:10px;font-weight:600;color:#aaa'>/6 min</span></span></div>"
       +"<div class='ci-b'><div class='ci-f "+wfc+"' style='width:"+Math.round(wpct*100)+"%'></div></div>"
       +"<div class='ci-t' style='"+wns+"'>"+wnote+"</div>"
       +(pills?"<div class='trow'>"+pills+"</div>":"")
