@@ -185,7 +185,7 @@ function cond(s){
   var o="";
   for(var k=0;k<=SEM_CRT;k++){
     var e=l.sem[k];
-    o+="<div class='cw'><div class='ci-h'><span class='ci-n'>Conditii sprijin financiar &middot; "+l.an+" &middot; Sem. "+e.n+"</span></div>"
+    o+="<div class='ci'><div class='ci-h'><span class='ci-n'>Conditii sprijin financiar &middot; "+l.an+" &middot; Sem. "+e.n+"</span></div>"
       +rand("Tutorat",nr(e.tut,T_SEM))+rand("Mentorat",nr(e.men,M_SEM))
       +rand("Cel putin o activitate obligatorie in fiecare luna",chips(e.luni,"s"))
       +rand("Optionala in fiecare luna",chips(e.luni,"o"))
